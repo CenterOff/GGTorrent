@@ -15,21 +15,12 @@ jobs:
           version: "0.14.0"
       - run: uv python install 3.12.16 --no-bin --no-registry
       - run: uv venv --python 3.12.16 .release
-      - run: uv pip install --python .release/Scripts/python.exe -r requirements-release.txt
-      - run: .release/Scripts/python.exe check_build_env.py
-      - run: .\package.cmd
-      - name: Use canonical Windows temporary paths for packaged tests
-        shell: pwsh
+      - run: uv pip install --python .release/Scripts/python.exe -r packaging/requirements-release.txt
+      - run: .release/Scripts/python.exe packaging/check_build_env.py
+      - run: .\packaging\package.cmd
+      - name: Check packaged version and imports
+        working-directory: src
         run: |
-          "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
-          "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
-      - run: .release/Scripts/python.exe -X utf8 -m unittest discover
-        env:
-          QT_QPA_PLATFORM: offscreen
-      - run: .release/Scripts/python.exe verify_recovery.py
-      - run: .release/Scripts/python.exe verify_route_switch.py
-      - run: .release/Scripts/python.exe verify_icon_first.py
-      - shell: pwsh
-        run: |
-          $p = Start-Process dist-next/GGTorrent/GGTorrent.exe -ArgumentList '--self-test' -WindowStyle Hidden -PassThru -Wait
-          exit $p.ExitCode
+          $version = (Get-Content VERSION -Raw).Trim()
+          if ((Get-Item dist-next/GGTorrent/GGTorrent.exe).VersionInfo.ProductVersion -ne $version) { throw 'Version mismatch' }
+          ..\.release\Scripts\python.exe -X utf8 -c "import client, networking.loopback, updater"

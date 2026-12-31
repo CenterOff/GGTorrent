@@ -1,0 +1,26 @@
+GGTorrent · Qt library sources
+
+Distribute GGTorrent-Qt-Sources-6.12.1.zip in the same release as the installer.
+This companion contains upstream qtbase, qtsvg, qtimageformats and pyside-setup
+including Shiboken at version 6.12.1. The Qt components were taken unmodified
+from PySide6 Essentials and shiboken6 6.12.1 Windows x64 wheels.
+
+To replace a library, exit GGTorrent. Back up _internal/PySide6 and
+_internal/shiboken6. Replace DLLs, plugins and .pyd files with ABI-compatible
+Windows x64 builds, retaining their file names and directory structure.
+Launch GGTorrent.exe. Restore the backup if needed.
+Updates can overwrite replacements. No signature check is imposed on Qt DLLs.
+
+Build references
+https://doc.qt.io/qt-6/windows-building.html
+https://doc.qt.io/qtforpython-6/building_from_source/windows.html
+https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+
+Upstream attribution data and license texts under Qt/ include optional
+components and examples that may not be present in this build. The individual
+source archives contain the full notices and build scripts.
+Installer built using Inno Setup by Jordan Russell and Martijn Laan.
+Windows 10 and 11 provide the Universal CRT. Install the Microsoft Visual C++
+Redistributable x64 separately if required. The installer does not bundle it.
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
