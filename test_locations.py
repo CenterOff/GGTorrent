@@ -16,7 +16,7 @@ class LocationsTest(TestCase):
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.e = Engine(self.root, True)
         self.e.configure({"dest": str(self.root)})
         self.w = Client(self.e)

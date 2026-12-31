@@ -18,6 +18,11 @@ jobs:
       - run: uv pip install --python .release/Scripts/python.exe -r requirements-release.txt
       - run: .release/Scripts/python.exe check_build_env.py
       - run: .\package.cmd
+      - name: Use canonical Windows temporary paths for packaged tests
+        shell: pwsh
+        run: |
+          "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+          "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
       - run: .release/Scripts/python.exe -X utf8 -m unittest discover
         env:
           QT_QPA_PLATFORM: offscreen

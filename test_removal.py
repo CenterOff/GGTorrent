@@ -15,7 +15,7 @@ class Removal(TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        self.root = Path(t.name)
+        self.root = Path(t.name).resolve()
         self.folder = self.root / "downloads"
         self.folder.mkdir()
         self.e = Engine(self.root, True)
