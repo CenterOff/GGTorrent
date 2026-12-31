@@ -1,0 +1,9 @@
+VSVersionInfo(
+ ffi=FixedFileInfo(filevers=(@TUPLE@),prodvers=(@TUPLE@),mask=63,flags=2,OS=262148,fileType=1,subtype=0,date=(0,0)),
+ kids=[StringFileInfo([StringTable('040904B0',[
+ StringStruct('FileDescription','GGTorrent for Windows'),
+ StringStruct('FileVersion','@FILE@'),
+ StringStruct('OriginalFilename','GGTorrent.exe'),
+ StringStruct('ProductName','GGTorrent'),
+ StringStruct('ProductVersion','@PRODUCT@')])]),
+ VarFileInfo([VarStruct('Translation',[1033,1200])])])

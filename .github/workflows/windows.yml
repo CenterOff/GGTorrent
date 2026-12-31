@@ -1,0 +1,30 @@
+name: Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: "0.14.0"
+      - run: uv python install 3.12.16 --no-bin --no-registry
+      - run: uv venv --python 3.12.16 .release
+      - run: uv pip install --python .release/Scripts/python.exe -r requirements-release.txt
+      - run: .release/Scripts/python.exe check_build_env.py
+      - run: .\package.cmd
+      - run: .release/Scripts/python.exe -X utf8 -m unittest discover
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - run: .release/Scripts/python.exe verify_recovery.py
+      - run: .release/Scripts/python.exe verify_route_switch.py
+      - run: .release/Scripts/python.exe verify_icon_first.py
+      - shell: pwsh
+        run: |
+          $p = Start-Process dist-next/GGTorrent/GGTorrent.exe -ArgumentList '--self-test' -WindowStyle Hidden -PassThru -Wait
+          exit $p.ExitCode

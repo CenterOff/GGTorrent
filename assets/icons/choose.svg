@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><g id="choose">
+	
+		<polyline fill="none" stroke="#243B42" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+		3,6 5,8 9,3 	"/>
+	
+		<line fill="none" stroke="#243B42" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="12" y1="6" x2="21" y2="6"/>
+	
+		<polyline fill="none" stroke="#243B42" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+		3,16 5,18 9,13 	"/>
+	
+		<line fill="none" stroke="#243B42" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="12" y1="16" x2="21" y2="16"/>
+</g></svg>

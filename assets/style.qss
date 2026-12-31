@@ -1,0 +1,177 @@
+* { font-family:"Segoe UI";font-size:13px;color:$ink;selection-color:white;selection-background-color:$selected;outline:0 }
+QMainWindow,QDialog,QWidget#base,QWidget#bottom {background:$canvas}
+QLabel#brand {font-size:20px;font-weight:700;color:$ink}
+QLabel#h {font-size:23px;font-weight:700;color:$ink}
+QLabel#muted,QLabel#rateLabel {color:$muted}
+QLabel#counter {font-size:15px;font-weight:600;color:$muted;padding:0 3px}
+QLabel#rate {font-weight:600;font-size:13px}
+QLabel#rateLabel {font-size:11px}
+QLabel#emptyTitle {font-size:20px;font-weight:700}
+QToolBar {padding:0;background:transparent;border:0;spacing:6px}
+QMenuBar {padding:2px 9px;background:$canvas;border:0}
+QMenuBar::item {padding:5px 10px;color:$body}
+QMenuBar::item:selected,QMenu::item:selected {background:$selected;border-radius:6px;color:white}
+QMenu {padding:6px;background:$surface;border:1px solid $hair}
+QMenu::item {padding:7px 25px 7px 31px}
+QMenu::separator {height:1px;margin:4px;background:$hair}
+QToolButton,QPushButton {font-weight:600;min-height:20px;border:1px solid $hair;border-radius:16px;background:$surface;padding:6px 12px;color:$body}
+QToolButton {padding:5px 8px;min-width:16px}
+QToolButton:hover,QPushButton:hover {background:$hover}
+QToolButton:checked,QPushButton:checked {background:$wash;color:$primary}
+QToolButton:pressed,QPushButton:pressed {background:$hair}
+QPushButton[accent="true"] {background:#0077ed;border:1px solid #0071e2;color:white}
+QPushButton[accent="true"]:hover {background:#1688fc}
+QPushButton[accent="true"]:pressed {background:#005fc5}
+QToolButton:disabled,QPushButton:disabled {background:$secondary;color:$muted}
+QPushButton[keyFocus="true"]:focus,QToolButton[keyFocus="true"]:focus {border:1px solid $primary}
+QCheckBox[keyFocus="true"]:focus {text-decoration:underline}
+QWidget#cluster,QToolButton#more {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 $canvas,stop:1 $secondary);border:1px solid $hair;border-radius:20px}
+QToolButton#more {border-radius:19px;padding:0;min-width:36px;max-width:36px;min-height:36px;max-height:36px}
+QToolButton#more[keyFocus="true"]:focus {border-color:$primary}
+QToolButton#more::menu-indicator {image:none;width:0;height:0}
+QToolButton#more:hover {background:$group}
+QToolBar QToolButton {padding:0 7px;min-width:21px;min-height:32px;border:1px solid transparent;border-radius:16px;color:$ink;background:transparent;font-size:14px}
+QToolBar QToolButton:disabled {color:$muted}
+QToolBar QToolButton:hover:enabled {background:%veil}
+QToolBar QToolButton:checked,QToolBar QToolButton:pressed:enabled {background:$wash}
+QToolBar QToolButton[keyFocus="true"]:focus {border-color:$primary}
+QToolBar QToolButton#add {padding:0 9px;min-height:20px;min-width:18px;border:9px solid transparent;border-image:url(@/jade.png) 40 40 40 40 stretch stretch;color:white}
+QToolBar QToolButton#add:hover {border-image:url(@/mint.png) 40 40 40 40 stretch stretch}
+QToolBar QToolButton#add:pressed {border-image:url(@/pine.png) 40 40 40 40 stretch stretch}
+QToolBar QToolButton#add[keyFocus="true"]:focus {text-decoration:underline}
+QLineEdit,QComboBox,QSpinBox,QDoubleSpinBox {background:$surface;min-height:22px;border-radius:8px;border:1px solid $hair;padding:4px 9px}
+QLineEdit#taskSearch {background:%glass;min-height:24px;padding:5px 7px;border-radius:11px;border:1px solid %veil;font-size:14px}
+QLineEdit[keyFocus="true"]:focus,QComboBox[keyFocus="true"]:focus,QSpinBox[keyFocus="true"]:focus,QDoubleSpinBox[keyFocus="true"]:focus,QPlainTextEdit[keyFocus="true"]:focus,QLineEdit#taskSearch[keyFocus="true"]:focus {border:1px solid $primary}
+QLineEdit:disabled,QComboBox:disabled,QSpinBox:disabled,QDoubleSpinBox:disabled {background:$secondary;color:$muted}
+QComboBox::drop-down {width:27px;border:0}
+QComboBox::down-arrow,QTreeView::branch:open:has-children {image:url(@/icons/chevron.svg);width:15px;height:15px}
+QTreeView::branch:closed:has-children {image:url(@/icons/right.svg)}
+QSpinBox::up-button,QDoubleSpinBox::up-button,QSpinBox::down-button,QDoubleSpinBox::down-button {width:23px;border:0}
+QSpinBox::up-arrow,QDoubleSpinBox::up-arrow {image:url(@/icons/higher.svg);width:14px;height:13px}
+QSpinBox::down-arrow,QDoubleSpinBox::down-arrow {image:url(@/icons/chevron.svg);width:14px;height:13px}
+QCheckBox {spacing:7px;padding:3px 0}
+QCheckBox:disabled {color:$muted}
+QCheckBox::indicator,QTreeView::indicator,QMenu::indicator {width:19px;height:19px;image:url(@/icons/box.svg)}
+QCheckBox::indicator:checked,QTreeView::indicator:checked,QMenu::indicator:checked {image:url(@/icons/boxon.svg)}
+QTreeView::indicator:indeterminate {image:url(@/icons/half.svg)}
+QTreeView,QListWidget,QPlainTextEdit,QScrollArea {border:1px solid $hair;border-radius:10px;background:$canvas;alternate-background-color:$secondary;show-decoration-selected:1}
+QTreeView::item {height:34px;padding:0 3px;border:0}
+QTreeView::item:hover,QListWidget::item:hover {background:$hover}
+QTreeView::item:selected,QListWidget::item:selected {background:$selected;color:white}
+QTreeView#tasks {font-size:14px;border:0;border-radius:0}
+QTreeView#tasks::item {height:49px;padding:0 5px}
+QTreeView#rail {background:transparent;border:0;padding:0}
+QTreeView#rail::item {height:37px;padding:0;border:0}
+QTreeView#rail::branch {background:transparent}
+QTreeView#rail::branch:closed:has-children,QTreeView#rail::branch:open:has-children {image:none}
+QListWidget{padding:7px}
+QListWidget::item {padding:10px 6px;border-radius:7px}
+QHeaderView{background:$canvas;border:0}
+QHeaderView::section {color:$muted;background:$canvas;font-weight:600;font-size:12px;padding:9px 6px;border:0;border-bottom:1px solid $hair}
+QHeaderView::section:hover {color:$primary}
+QHeaderView::up-arrow {image:url(@/icons/higher.svg);width:12px;height:12px}
+QHeaderView::down-arrow {image:url(@/icons/chevron.svg);width:12px;height:12px}
+QSplitter::handle {background:transparent}
+QSplitter::handle:vertical {margin:8px 0;border-top:1px solid $hair}
+QTabWidget::pane {border:0;background:$canvas;top:0}
+QTabWidget::tab-bar {alignment:center}
+QTabBar {background:transparent}
+QTabBar::tab {padding:7px 9px;height:23px;color:$body;font-weight:600;border:0;background:transparent}
+QPlainTextEdit {padding:10px;color:$body}
+QTabWidget QPlainTextEdit {border:0;padding:14px}
+QScrollBar {border:none;background:transparent}
+QScrollBar:vertical {width:10px}
+QScrollBar:horizontal {height:10px}
+QScrollBar::handle {border-radius:3px;background:%scroll;margin:2px;min-width:26px;min-height:26px}
+QScrollBar::handle:hover {background:$muted}
+QScrollBar::add-line,QScrollBar::sub-line {height:0;width:0}
+QScrollBar::add-page,QScrollBar::sub-page{background:none}
+QStatusBar {padding:3px 12px;background:$canvas;color:$muted;font-size:12px}
+QStatusBar::item{border:none}
+QDialog QScrollArea>QWidget>QWidget {background:$canvas}
+QDialog QLabel#sectionTitle {font-size:20px;font-weight:700}
+QDialog QLabel#sub {color:$muted}
+QWidget#empty {background:transparent}
+QLabel#caption {font-size:15px;font-weight:650}
+QLineEdit QToolButton,QLineEdit QToolButton:hover,QLineEdit QToolButton:pressed,QTabBar QToolButton,QTabBar QToolButton:hover,QTabBar QToolButton:disabled {background:transparent;padding:0;min-width:0;min-height:0;border-image:none;border:none}
+QTabBar QToolButton {background:$canvas}
+QTreeView#rail QScrollBar:vertical {width:8px}
+QScrollArea#inspectorScroll, QWidget#Inspector {background:$canvas;border:0}
+QWidget#Inspector QLabel {color:$muted;background:transparent}
+QWidget#Inspector QLabel#subject {font-size:18px;font-weight:650;color:$ink}
+QWidget#Inspector QLabel#state {font-weight:600}
+QWidget#Inspector QLabel#percent,QWidget#Inspector QLabel#progressTitle {font-size:14px;font-weight:600;color:$ink}
+QWidget#Inspector QLabel[number="true"] {font-weight:600;color:$ink}
+QWidget#Inspector QWidget#rule {background:$hair}
+QWidget#Inspector QToolButton {font-weight:600;min-height:20px;padding:5px 8px;border:1px solid transparent;border-radius:16px;background:$secondary}
+QWidget#Inspector QToolButton:hover {background:$group}
+QWidget#Inspector QToolButton[keyFocus="true"]:focus {border-color:$primary}
+QWidget#Inspector QPlainTextEdit {border:0;padding:1px;color:$body}
+
+QWidget#activity,QWidget#activity QScrollArea,QWidget#activity QScrollArea>QWidget>QWidget {background:$canvas;border:none}
+QLabel#sessionTitle {font-size:15px;font-weight:600;color:$ink}
+QLabel#measure {font-size:16px;font-weight:600}
+QWidget#activity QToolButton {background:$secondary;border:1px solid transparent;border-radius:15px;padding:5px 12px}
+QWidget#activity QToolButton:hover {background:$group}
+QWidget#activity QToolButton:checked {background:$wash;color:$primary}
+QWidget#activity QToolButton[keyFocus="true"]:focus {border:1px solid $primary}
+QWidget#switch {background:$group;border-radius:16px}
+QWidget#switch QToolButton {padding:2px 12px;border-radius:13px;font-weight:400;background:transparent}
+QWidget#switch QToolButton:hover {background:$hover}
+QWidget#switch QToolButton:checked {background:$surface;color:$ink;font-weight:600;border-bottom:1px solid $shadow}
+QWidget#switch QToolButton[keyFocus="true"]:focus {border-color:$primary}
+QTreeWidget#events {border:none;border-radius:0;font-size:14px}
+QTreeWidget#events::item {height:37px;padding:0 6px;border-bottom:1px solid $hair}
+QWidget#activity QLineEdit {border-radius:14px}
+QWidget#activity QLineEdit QToolButton {padding:0;border:none;background:transparent}
+
+QWidget#activity QLabel#metric {font-size:14px;font-weight:600;min-height:23px;color:$ink}
+
+QToolButton#libraryLink {padding:6px 10px;background:transparent;color:$railText;border:1px solid transparent;border-radius:11px;text-align:left;font-size:14px}
+QToolButton#libraryLink:hover {background:%veil}
+QToolButton#libraryLink[keyFocus="true"]:focus {border-color:$railAccent}
+QWidget#hintHost:focus {background:$wash;border-radius:16px}
+QToolTip {color:$ink;background:$surface;border:1px solid $hair;padding:7px}
+QTreeWidget#ledger {border:1px solid $hair;border-radius:12px;padding:4px;background:$canvas}
+QTreeWidget#ledger::item {height:32px;padding:0 6px;border:0}
+QTreeWidget#ledger::item:hover:!selected {background:$hover}
+QTreeWidget#ledger::item:selected {background:$wash;color:$primary}
+QTreeWidget#ledger[keyFocus="true"]:focus {border-color:$primary}
+QLabel#insight {font-weight:600;background:$wash;color:$ink;padding:12px 14px;border-radius:12px}
+QLabel#pathList {background:$secondary;padding:12px;border-radius:10px}
+QPushButton#danger:enabled {color:$error;background:$secondary;border-color:transparent}
+QPushButton#danger:hover:enabled {background:$error;color:$canvas}
+QPushButton#danger[keyFocus="true"]:focus {border-color:$error}
+QPushButton#source {text-align:left;border-radius:10px;padding:8px 14px;background:$secondary;border:1px solid transparent}
+QPushButton#source:hover {background:$wash;color:$primary}
+QPushButton#source[keyFocus="true"]:focus {border-color:$primary}
+QPushButton[accent="true"]:disabled {background:$group;border-color:$group;color:$muted}
+QPushButton[accent="true"][keyFocus="true"]:focus {border-color:$ink}
+QProgressBar#capacity {min-height:6px;max-height:6px;border-radius:3px;background:$group;border:none}
+QProgressBar#capacity::chunk {background:$primary;border-radius:3px}
+
+
+QWidget#profileCard {background:$group;border-radius:14px}
+QWidget#profileCard QComboBox {font-size:12px;padding:3px 6px}
+QDialog QLabel#netFigure {color:$ink;font-size:14px;font-weight:600}
+QDialog QLabel#netLabel {color:$body;font-size:13px}
+QPushButton#netPreset {min-width:28px;padding:4px 8px;border-radius:12px}
+QToolButton#gameBadge {padding:4px 8px;background:$group;border:1px solid transparent;border-radius:14px}
+QToolButton#gameBadge:hover {background:$wash}
+QToolButton#gameBadge:pressed {background:$secondary}
+QToolButton#gameBadge[keyFocus="true"]:focus {border-color:$primary}
+
+QWidget#switch QToolButton#speedTab {border:1px solid transparent;padding:3px 6px}
+QWidget#switch QToolButton#speedTab:checked {background:$surface;border-bottom-color:$shadow}
+QWidget#switch QToolButton#speedTab[keyFocus="true"]:focus {border-color:$primary}
+
+QFrame#vpnSummary {background:$group;border-radius:16px}
+QFrame#vpnHover {background:$surface;border:1px solid $hair;border-radius:16px}
+QLabel#vpnVerdict {color:$ink;font-size:15px;font-weight:600}
+QLabel#vpnInfo {color:$body;font-size:13px}
+QLabel#vpnDetail {color:$muted;font-size:12px}
+QFrame#vpnHover QLabel#vpnDetail {color:$primary;font-weight:600}
+QPushButton#vpnButton {background:$group; border:1px solid transparent;border-radius:14px;padding:3px 6px}
+QPushButton#vpnButton:hover {background:$wash}
+QPushButton#vpnButton:pressed {background:$hair}
+QPushButton#vpnButton[keyFocus="true"]:focus {border-color:$primary}
