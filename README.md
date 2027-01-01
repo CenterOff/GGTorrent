@@ -2,7 +2,7 @@
 
 Торрент-клиент для Windows 10 и 11 (x64).
 
-[**Скачать GGTorrent для Windows**](https://github.com/CenterOff/GGTorrent/releases/download/v0.6.15-alpha/GGTorrent-Setup-0.6.15-alpha-x64.exe) · [Все версии](https://github.com/CenterOff/GGTorrent/releases)
+[**Скачать GGTorrent для Windows**](https://github.com/CenterOff/GGTorrent/releases/download/v0.6.16-alpha/GGTorrent-Setup-0.6.16-alpha-x64.exe) · [Все версии](https://github.com/CenterOff/GGTorrent/releases)
 
 Открывайте файлы `.torrent` и magnet-ссылки, выбирайте папки внутри раздачи и задавайте место сохранения для каждой категории.
 
