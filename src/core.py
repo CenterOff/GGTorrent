@@ -455,7 +455,8 @@ class Engine:
             max(prior[1], status.all_time_upload),
         ]
         self.totals(key, status, initial=True)
-        self.save(key)
+        if not restore or key in self.repair:
+            self.save(key)
         return key
 
     def totals(self, k, status, initial=False):
@@ -524,6 +525,24 @@ class Engine:
         self.icon_first.release(k, h)
         h.prioritize_files(priorities)
 
+    def write_snapshot(self, k, params):
+        path = self.folder / (k + ".resume")
+        repair = k in self.repair
+        if params.ti and not params.have_pieces and self.handles[k].status().state in (
+            lt.torrent_status.checking_resume_data, lt.torrent_status.checking_files
+        ):
+            previous = path.with_suffix(".resume.bak") if repair else path
+            try:
+                saved = read_task(previous, self.jobs[k]["hashes"])
+            except (RuntimeError, ValueError, OSError, OverflowError):
+                saved = None
+            if (saved and saved.have_pieces and saved.save_path == params.save_path
+                    and saved.file_priorities == params.file_priorities):
+                if repair:
+                    recovery.checkpoint(path, previous.read_bytes(), True)
+                return
+        recovery.checkpoint(path, lt.write_resume_data_buf(params), repair)
+
     def save(self, k):
         if k in self.saving:
             self.again.add(k)
@@ -560,11 +579,7 @@ class Engine:
                     try:
                         params = a.params
                         self.icon_first.clean_snapshot(k, params)
-                        recovery.checkpoint(
-                            self.folder / (k + ".resume"),
-                            lt.write_resume_data_buf(params),
-                            k in self.repair,
-                        )
+                        self.write_snapshot(k, params)
                         self.repair.discard(k)
                         self.unsaved.discard(k)
                         if self.jobs[k].get("moving") and Path(self.jobs[k]["moving"]) == Path(

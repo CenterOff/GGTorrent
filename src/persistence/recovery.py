@@ -155,5 +155,8 @@ def store(db, c):
 def checkpoint(path, data, repair=False):
     backup = path.with_suffix(".resume.bak")
     if not repair:
-        atomic(backup, path.read_bytes() if path.exists() else data)
+        previous = path.read_bytes() if path.exists() else data
+        if previous == data and path.exists() and backup.exists():
+            return
+        atomic(backup, previous)
     atomic(path, data)

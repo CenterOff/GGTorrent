@@ -68,6 +68,14 @@ def rate(n):
     return size(n) + tr("/с") if n else "—"
 
 
+def progress_text(s, review=False):
+    if s.state == lt.torrent_status.checking_resume_data:
+        return tr("Проверка…")
+    if s.state == lt.torrent_status.checking_files and s.paused:
+        return tr("Перепроверить")
+    return f"{0 if review else s.progress:.1%}"
+
+
 def eta(s):
     if s.is_finished or not s.download_payload_rate:
         return "—"
@@ -1152,7 +1160,7 @@ class Client(QMainWindow):
         self.services.tick()
         if self.remote:
             self.remote.rows = {
-                k: f"{e.jobs[k]['alias'] or s.name or 'Magnet'} · {state} · {s.progress:.1%} · ↓ {rate(s.download_payload_rate)}"
+                k: f"{e.jobs[k]['alias'] or s.name or 'Magnet'} · {state} · {progress_text(s, e.jobs[k]["review"])} · ↓ {rate(s.download_payload_rate)}"
                 for k, (s, state) in self.status.items()
             }
         for k in set(self.rows) - set(self.status):
@@ -1199,7 +1207,7 @@ class Client(QMainWindow):
                     display_state,
                     f"{seeds} ({known_s})",
                     f"{peers} ({known_p})",
-                    f"{progress:.1%}",
+                    progress_text(s, j["review"]),
                     size(s.total_wanted),
                     rate(s.download_payload_rate),
                     rate(s.upload_payload_rate),
@@ -1401,7 +1409,9 @@ class Client(QMainWindow):
                     + (self.e.errors.get(k) or (s.errc.message() if s.errc.value() else "")),
                     "Папка\t" + s.save_path,
                     "Хеш\t" + hashes,
-                    f"Загружено\t{size(s.total_wanted_done)} из {size(s.total_wanted)}    •    Осталось {size(max(0, s.total_wanted - s.total_wanted_done))}    •    Ошибки хеша {size(s.total_failed_bytes)}",
+                    progress_text(s) if s.state in (
+                        lt.torrent_status.checking_files, lt.torrent_status.checking_resume_data
+                    ) else f"Загружено\t{size(s.total_wanted_done)} из {size(s.total_wanted)}    •    Осталось {size(max(0, s.total_wanted - s.total_wanted_done))}    •    Ошибки хеша {size(s.total_failed_bytes)}",
                     f"Подключения\tСиды {s.num_seeds}    •    Пиры {max(0, s.num_peers - s.num_seeds)}    •    Известные адреса {s.list_peers}",
                     f"Параметры\tПотоки проверки {self.e.c['hash_threads']}    •    libtorrent {lt.version}    •    DHT {'вкл' if s.announcing_to_dht else 'нет'}    •    Последовательно {'да' if j['seq'] else 'нет'}",
                     "Дважды нажмите на задачу для выбора файлов." if j["review"] else "",
